@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Виртуальный консультант библиотеки</title>
+<meta name="claude:search" content="Прототип чата-консультанта для библиотеки. Читатель ищет книги по названию, автору и жанру, листает каталог по категориям и просит совет, на что почитать. Тёмно-синий, бежевый и золотой цвета. Работает в демонстрационном режиме с готовыми ответами; также называется библиотечный бот или книжный помощник.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><b>📚 Читальный зал</b><nav><a href="#chat">Консультант</a><a href="#catalog">Каталог</a><a href="#popular">Популярные книги</a></nav></header>
+<section class="hero">
+<h1>Виртуальный консультант библиотеки</h1>
+<p class="lead">Здравствуйте! Добро пожаловать в виртуальную библиотеку. Я помогу вам найти интересную книгу и отвечу на ваши вопросы.</p>
+<div class="shelf" id="shelf" aria-hidden="true"></div>
+</section>
+<main>
+<section id="chat" aria-label="Чат с консультантом">
+<h2>Спросите консультанта</h2>
+<div class="chat">
+<div class="log" id="log" role="log" aria-live="polite"></div>
+<div class="acts">
+<button class="chip" data-a="find">Найти книгу</button>
+<button class="chip" data-a="rec">Посоветуй книгу</button>
+<button class="chip" data-a="ask">Задать вопрос</button>
+<button class="chip clr" id="clear">Очистить чат</button>
+</div>
+<form id="f"><input type="text" id="q" placeholder="Например: книги Стругацких" autocomplete="off" aria-label="Ваш вопрос"><button class="send">Отправить</button></form>
+</div>
+</section>
+<section id="catalog" aria-label="Каталог">
+<h2>Каталог</h2>
+<input type="search" id="s" placeholder="Поиск по названию, автору или жанру" aria-label="Поиск книг">
+<div class="tabs" id="tabs"></div>
+<div class="grid" id="grid"></div>
+<div class="pop" id="popular"><h2>Популярные книги</h2><ol id="pl"></ol></div>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
